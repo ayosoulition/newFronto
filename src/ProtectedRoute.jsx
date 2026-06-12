@@ -1,15 +1,12 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
+import Spinner from "./Spinner";
 
 export default function ProtectedRoute({ children, role }) {
   const { user, loading, isAuthenticated } = useAuth();
 
   // While checking auth, show loading
-  if (loading) {
-    return (
-      <div style={{ textAlign: "center", padding: "50px" }}>Loading...</div>
-    );
-  }
+  if (loading) return <Spinner fullPage label="Vérification…" />;
 
   // Not authenticated - redirect to login
   if (!isAuthenticated) {

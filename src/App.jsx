@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { API_BASE_URL } from "./config";
+import Spinner from "./Spinner";
 import ProtectedRoute from "./ProtectedRoute";
 import { AuthProvider, useAuth } from "./AuthContext";
 import {
@@ -41,7 +42,7 @@ function TableInitializer({ setTableNumber }) {
     navigate("/home", { replace: true });
   }, [tableNumber]);
 
-  return <div>Chargement…</div>;
+  return <Spinner fullPage label="Chargement…" />;
 }
 
 // ================= INNER APP COMPONENT =================
@@ -70,7 +71,7 @@ function AppContent() {
     loadMenu();
   }, []);
 
-  if (loading) return <div>Chargement du menu…</div>;
+  if (loading) return <Spinner fullPage label="Chargement du menu…" />;
 
   return (
     <Routes>

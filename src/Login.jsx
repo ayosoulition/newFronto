@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
+import Spinner from "./Spinner";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -60,8 +61,8 @@ export default function Login() {
           disabled={loading}
         />
 
-        <button style={styles.button} disabled={loading}>
-          {loading ? "Connexion en cours…" : "Se connecter"}
+        <button style={{ ...styles.button, ...(loading ? styles.buttonLoading : {}) }} disabled={loading}>
+          {loading ? <><Spinner sm white />Connexion…</> : "Se connecter"}
         </button>
       </form>
     </div>
@@ -106,6 +107,14 @@ const styles = {
     color: "white",
     cursor: "pointer",
     fontWeight: "bold",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "8px",
+  },
+  buttonLoading: {
+    opacity: 0.8,
+    cursor: "not-allowed",
   },
   error: {
     color: "red",

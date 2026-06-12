@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Ticket from "./Ticket";
 import Header from "./Header";
+import Spinner from "./Spinner";
 import "./Thanks.css";
 
 const TICKET_KEY = "restaurant_last_ticket";
@@ -68,7 +69,10 @@ export default function Thanks({ order, setOrder, tableNumber }) {
       <Header className="menuHeader" tableNumber={tableNumber} />
       <div className="ticketThanks">
         {loading ? (
-          <div className="status-msg">Envoi de la commande à la cuisine…</div>
+          <div className="status-msg">
+            <Spinner />
+            <p className="spinner-label">Envoi de la commande à la cuisine…</p>
+          </div>
         ) : (
           <>
             <div className="thanks-hero">

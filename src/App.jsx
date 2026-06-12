@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { API_BASE_URL } from "./config";
 import ProtectedRoute from "./ProtectedRoute";
 import { AuthProvider, useAuth } from "./AuthContext";
 import {
@@ -22,8 +23,6 @@ import Serveur from "./Serveur.jsx";
 import Register from "./Register.jsx";
 import Admin from "./Admin.jsx";
 import Caisse from "./Caisse.jsx";
-
-const API_BASE_URL = "http://192.168.1.86:3005";
 
 // ================= TABLE INIT =================
 function TableInitializer({ setTableNumber }) {

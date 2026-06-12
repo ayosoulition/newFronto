@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import io from "socket.io-client";
+import { API_BASE_URL } from "./config";
 
 const useOrders = () => {
   const [socket, setSocket] = useState(null);
   const [orders, setOrders] = useState([]);
 
   useEffect(() => {
-    // Initialize socket connection
-    const socketInstance = io("http://localhost:4000", {
+    const socketInstance = io(API_BASE_URL, {
       withCredentials: true,
     });
 
@@ -19,7 +19,6 @@ const useOrders = () => {
     });
 
     socketInstance.on("newOrder", (newOrder) => {
-      console.log("New order received:", newOrder);
       setOrders(newOrder);
     });
 

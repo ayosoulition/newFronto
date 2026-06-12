@@ -2,9 +2,6 @@ import React from "react";
 
 import { useState } from "react";
 function Functiona({ item, order, setOrder }) {
-  console.log("Order omar", order);
-  console.log(item);
-
   let elem = order[item.type]?.find((elem) => elem.id === item.id);
   const [qt, setQt] = useState(item.qt ? item.qt : elem ? elem.qt : 0);
   function handleInc() {

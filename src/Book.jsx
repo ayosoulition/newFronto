@@ -5,6 +5,7 @@ import Ticket from "./Ticket";
 import "./Book.css";
 import { Link } from "react-router-dom";
 import Header from "./Header";
+import { API_BASE_URL } from "./config";
 
 export default function Book({ data, tableNumber, order, setOrder, bookType }) {
   const [page, setPage] = useState({ pageNum: null });
@@ -16,8 +17,6 @@ export default function Book({ data, tableNumber, order, setOrder, bookType }) {
     setPage({ pageNum });
   }
 
-  console.log("Lokmane Order", order);
-
   const setPagesRefs = (el, index) => {
     pagesRefs.current[index] = el;
   };
@@ -28,16 +27,13 @@ export default function Book({ data, tableNumber, order, setOrder, bookType }) {
     let { pageNum } = page;
 
     if (pageNum !== null) {
-      console.log("hey");
       let pageTurn = pages[pageNum];
 
       if (pageTurn.classList.contains("turn")) {
         pageTurn.classList.remove("turn");
 
         setTimeout(() => {
-          // pageTurn.style.zIndex = baseIndex - pageNum * 100;
           pageTurn.style.zIndex = baseIndex - pageNum;
-          // buttonBack.current.style.zIndex =
           if (pageNum === 0) {
             setPage({ pageNum: null });
           }
@@ -46,7 +42,6 @@ export default function Book({ data, tableNumber, order, setOrder, bookType }) {
         pageTurn.classList.add("turn");
 
         setTimeout(() => {
-          // pageTurn.style.zIndex = baseIndex + pageNum * 100;
           pageTurn.style.zIndex = baseIndex + pageNum;
 
           if (pageNum === 0) {
@@ -63,7 +58,7 @@ export default function Book({ data, tableNumber, order, setOrder, bookType }) {
       order: order,
     };
     try {
-      let lien = "http://192.168.1.86:3005/orders";
+      let lien = `${API_BASE_URL}/orders`;
       const response = await fetch(lien, {
         method: "POST",
 
@@ -81,20 +76,14 @@ export default function Book({ data, tableNumber, order, setOrder, bookType }) {
           replace: true,
         });
       } else {
-        console.log(data);
-
-        alert("Erreur commande");
+        console.error("Erreur commande", data);
       }
     } catch (error) {
-      console.log(error);
-
-      alert("Erreur serveur");
+      console.error("Erreur serveur", error);
     }
   }
   function handleBack() {
     let pages = pagesRefs.current;
-
-    console.log(pages.length);
     let pageNumber = page.pageNum;
 
     for (let i = pageNumber; i >= 0; i--) {

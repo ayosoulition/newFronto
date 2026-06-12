@@ -13,10 +13,6 @@ function Register() {
     setRegisterData({ ...registerData, [e.target.id]: e.target.value });
   }
 
-  useEffect(() => {
-    console.log(registerData);
-  }, [registerData]);
-
   async function handleRegister(e) {
     e.preventDefault();
 
@@ -36,7 +32,6 @@ function Register() {
       const response = await API.post("admin/signup", {
         ...registerData,
       });
-      console.log("register successful:", response.data);
     } catch (error) {
       if (error.response) {
         console.error("register failed:", error.response.data.message);

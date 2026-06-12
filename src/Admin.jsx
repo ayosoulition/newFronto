@@ -3,8 +3,7 @@ import { io } from "socket.io-client";
 import { useAuth } from "./AuthContext";
 import "./Admin.css";
 
-const API_BASE_URL = "http://192.168.1.86:3005";
-const socket = io(API_BASE_URL);
+import { API_BASE_URL } from "./config";
 
 // ─── SVG icon set ────────────────────────────────────────────────────────────
 const ForkKnifeIcon = () => (
@@ -474,11 +473,11 @@ export default function Admin() {
   }, []);
 
   useEffect(() => {
+    const socket = io(API_BASE_URL);
     socket.on("menu-update", (m) => setMenu(m));
     socket.on("new-order", () => fetchHistory());
     return () => {
-      socket.off("menu-update");
-      socket.off("new-order");
+      socket.disconnect();
     };
   }, []);
 

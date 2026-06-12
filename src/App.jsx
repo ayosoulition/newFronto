@@ -71,7 +71,15 @@ function AppContent() {
     loadMenu();
   }, []);
 
-  if (loading) return <Spinner fullPage label="Chargement du menu…" />;
+  // Always render the table route so QR scan works even while menu loads
+  if (loading) {
+    return (
+      <Routes>
+        <Route path="/table/:tableNumber" element={<TableInitializer setTableNumber={setTableNumber} />} />
+        <Route path="*" element={<Spinner fullPage label="Chargement du menu…" />} />
+      </Routes>
+    );
+  }
 
   return (
     <Routes>

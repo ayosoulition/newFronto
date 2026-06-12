@@ -2,22 +2,18 @@ import { Navigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 import Spinner from "./Spinner";
 
+const ROLE_HOME = { admin: "/admin", serveur: "/serveur", caisse: "/caisse" };
+
 export default function ProtectedRoute({ children, role }) {
   const { user, loading, isAuthenticated } = useAuth();
 
-  // While checking auth, show loading
   if (loading) return <Spinner fullPage label="Vérification…" />;
 
-  // Not authenticated - redirect to login
-  if (!isAuthenticated) {
-    return <Navigate to="/login" />;
-  }
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
 
-  // Check role if specified
   if (role && user?.role !== role) {
-    return <Navigate to="/login" />;
+    return <Navigate to={ROLE_HOME[user.role] || "/home"} replace />;
   }
 
-  // All checks passed
   return children;
 }
